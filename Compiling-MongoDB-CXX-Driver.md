@@ -1,6 +1,6 @@
-### Windows
-
 It is imperative you compile a 64-bit version of MongoDB CXX driver, see this [limitations explanation](http://blog.mongodb.org/post/137788967/32-bit-limitations)
+
+## Windows
 
 Assuming you've installed the 64-bit pre-built [Boost libraries](http://sourceforge.net/projects/boost/files/boost-binaries/) for VC120 (MSVS2013)
 
@@ -24,5 +24,5 @@ Include the WinSock library in your application: Linker > Input > Additional Dep
 
 If you want to build a Qt project, first you need to generate MongoDB error codes using Python:
 
-    cd submodules/mongo-cxx-driver/src/mongo/base
+    cd src/mongo/base
     python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp
