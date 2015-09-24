@@ -17,5 +17,5 @@ Alternatively, you can include [SCons in your IDE](http://www.scons.org/wiki/IDE
 Include the WinSock library in your application: Linker > Input > Additional Dependencies. Add ws2_32.lib.
 
 If you want to build a Qt project, first you need to generate MongoDB error codes using Python:
-cd submodules/mongo-cxx-driver/src/mongo/base
-python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp
+`cd submodules/mongo-cxx-driver/src/mongo/base`
+`python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp`
