@@ -11,6 +11,7 @@ Then compile MongoDB running the following from within the mongo-cxx-driver fold
     scons -j2 --full --64 --mute --sharedclient --dynamic-windows --extrapath=c:\local\boost_1_58_0 --cpppath=c:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --release=RELEASE
 
 Add `--dbg=on --opt=on` flags to build a debug version of the library.
+Run `scons --help` to show all possible arguments.
 
 Alternatively, you can include [SCons in your IDE](http://www.scons.org/wiki/IDEIntegration).
 
