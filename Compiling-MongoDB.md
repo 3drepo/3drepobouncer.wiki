@@ -1,4 +1,6 @@
-Assuming you've installed the 64-bit pre-built boost libraries for VC120 (MSVS2013)
+## Compiling on Windows
+
+Assuming you've installed the 64-bit pre-built (Boost libraries)[http://sourceforge.net/projects/boost/files/boost-binaries/] for VC120 (MSVS2013)
 
 - Install [Python2x (32-bit)](https://www.python.org/download) and add Python to your PATH variable, e.g. C:\Python27;
 - Install [Scons](http://www.scons.org/download.php) and add Scons to your PATH variable, e.g. C:\Python27\Scripts
