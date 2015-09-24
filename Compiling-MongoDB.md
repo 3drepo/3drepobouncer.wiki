@@ -19,4 +19,5 @@ Include the WinSock library in your application: Linker > Input > Additional Dep
 If you want to build a Qt project, first you need to generate MongoDB error codes using Python:
 
 `cd submodules/mongo-cxx-driver/src/mongo/base`
+
 `python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp`
