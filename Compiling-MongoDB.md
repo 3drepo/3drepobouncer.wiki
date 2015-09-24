@@ -8,7 +8,7 @@ Assuming you've installed the 64-bit pre-built [Boost libraries](http://sourcefo
 
 Then compile MongoDB running the following from within the mongo-cxx-driver folder (modify the boost path to match your setup):
 
-`scons -j2 --full --64 --mute --sharedclient --dynamic-windows --use-system-boost --extrapath=c:\local\boost_1_58_0 --cpppath=c:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 install-mongoclient`
+    scons -j2 --full --64 --mute --sharedclient --dynamic-windows --use-system-boost --extrapath=c:\local\boost_1_58_0 --cpppath=c:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 install-mongoclient
 
 Add `--dbg=on --opt=on` flags to build a debug version of the library.
 
@@ -18,6 +18,5 @@ Include the WinSock library in your application: Linker > Input > Additional Dep
 
 If you want to build a Qt project, first you need to generate MongoDB error codes using Python:
 
-`cd submodules/mongo-cxx-driver/src/mongo/base`
-
-`python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp`
+    cd submodules/mongo-cxx-driver/src/mongo/base
+    python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp
