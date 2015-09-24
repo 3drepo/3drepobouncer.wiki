@@ -1,4 +1,4 @@
-## Compiling on Windows
+### Windows
 
 Assuming you've installed the 64-bit pre-built [Boost libraries](http://sourceforge.net/projects/boost/files/boost-binaries/) for VC120 (MSVS2013)
 
