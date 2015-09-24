@@ -1,14 +1,19 @@
 ### Windows
 
+It is imperative you compile a 64-bit version of MongoDB CXX driver, see this [limitations explanation](http://blog.mongodb.org/post/137788967/32-bit-limitations)
+
 Assuming you've installed the 64-bit pre-built [Boost libraries](http://sourceforge.net/projects/boost/files/boost-binaries/) for VC120 (MSVS2013)
 
 - Install [Python2x (32-bit)](https://www.python.org/download) and add Python to your PATH variable, e.g. C:\Python27;
 - Install [Scons](http://www.scons.org/download.php) and add Scons to your PATH variable, e.g. C:\Python27\Scripts
+- Install [OpenSSL](https://www.openssl.org/community/binaries.html) Make sure to install 64-bit version!
 - Optionally, you can also install [Pywin32](http://sourceforge.net/projects/pywin32/files/pywin32/) to enable parallel compile (the -j2 flag below).
 
 Then compile MongoDB running the following from within the mongo-cxx-driver folder (modify the boost path to match your setup):
 
-    scons -j2 --full --64 --mute --sharedclient --dynamic-windows --extrapath=c:\local\boost_1_58_0 --cpppath=c:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --release=RELEASE
+
+
+    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_58_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --release=RELEASE
 
 Add `--dbg=on --opt=on` flags to build a debug version of the library.
 Run `scons --help` to show all possible arguments.
