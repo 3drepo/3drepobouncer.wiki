@@ -14,16 +14,18 @@ Assuming you've installed Boost and OpenSSL, do the following:
 
 Then compile MongoDB running the following from within the mongo-cxx-driver folder (modify the Boost and OpenSSL paths to match your setup if necessary):
 
-
+#### Release
 
     scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_58_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --release=RELEASE
 
-Add `--dbg=on --opt=on` flags to build a debug version of the library.
-Run `scons --help` to show all possible arguments. See official [MongoDB Wiki](https://github.com/mongodb/mongo-cxx-driver/wiki/Download-and-Compile-the-Legacy-Driver#compile-the-driver) for details.
+#### Debug
+Same as Release, but removed `--release=RELEASE` and added `--dbg=on --opt=on`
 
-Alternatively, you can include [SCons in your IDE](http://www.scons.org/wiki/IDEIntegration).
+    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_58_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --dbg=on --opt=on
 
-Include the WinSock library in your application: Linker > Input > Additional Dependencies. Add ws2_32.lib.
+Run `scons --help` to show all possible arguments. See official [MongoDB Wiki](https://github.com/mongodb/mongo-cxx-driver/wiki/Download-and-Compile-the-Legacy-Driver#compile-the-driver) for details. Alternatively, you can include [SCons in your IDE](http://www.scons.org/wiki/IDEIntegration).
+
+- Finally, include the WinSock library in your application: Linker > Input > Additional Dependencies. Add ws2_32.lib.
 
 If you want to build a Qt project, first you need to generate MongoDB error codes using Python:
 
