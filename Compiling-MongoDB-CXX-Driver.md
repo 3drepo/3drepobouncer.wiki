@@ -4,6 +4,8 @@ Download [MongoDB CXX Legacy Driver](https://github.com/mongodb/mongo-cxx-driver
 
 ## Windows
 
+Warning: make sure to install libraries in their default locations.
+
 This guide has been tested on [MongoDB CXX Legacy Driver 1.0.5](https://github.com/mongodb/mongo-cxx-driver/releases/tag/legacy-1.0.5) with [Boost 1.58.0 MSVC12-64](http://sourceforge.net/projects/boost/files/boost-binaries/1.58.0/) and [Win64 OpenSSL v1.0.2d](https://slproweb.com/products/Win32OpenSSL.html)
 Assuming you've installed Boost and OpenSSL, do the following:
 
@@ -16,12 +18,25 @@ Then compile MongoDB running the following from within the mongo-cxx-driver fold
 
 #### Release
 
+Boost 1.58 Visual Studio 2013 (msvc-12):
+
     scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_58_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --release=RELEASE
+
+Boost 1.60 Visual Studio 2015 (msvc-14):
+
+    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_60_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_60_0 --libpath=c:\local\boost_1_60_0\lib64-msvc-14.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --release=RELEASE
+
 
 #### Debug
 Same as Release, but removed `--release=RELEASE` and added `--dbg=on --opt=on`
 
+Boost 1.58 Visual Studio 2013 (msvc-12):
+
     scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_58_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --dbg=on --opt=on
+
+Boost 1.60 Visual Studio 2015 (msvc-14):
+
+    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_60_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_60_0 --libpath=c:\local\boost_1_60_0\lib64-msvc-14.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --dbg=on --opt=on
 
 Run `scons --help` to show all possible arguments. See official [MongoDB Wiki](https://github.com/mongodb/mongo-cxx-driver/wiki/Download-and-Compile-the-Legacy-Driver#compile-the-driver) for details. Alternatively, you can include [SCons in your IDE](http://www.scons.org/wiki/IDEIntegration).
 
