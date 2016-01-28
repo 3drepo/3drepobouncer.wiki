@@ -5,7 +5,7 @@ You will need a 3D Repo fork of ASSIMP as we have done some modifications to ena
 3. Compile with CMake
 
 ## Windows
-When building using CMake GUI, make sure to disable `ASSIMP_ENABLE_BOOST_WORKAROUND` variable and instead use +Add Entry button on the right-hand side to include
+When building using CMake GUI, firstly make sure to select x64 compiler and secondly disable `ASSIMP_ENABLE_BOOST_WORKAROUND` variable and instead use +Add Entry button on the right-hand side to include
 - Name: `BOOST_ROOT`
 - Type: `PATH`
 - Value: `c:\local\boost_1_58_0\` (or wherever your boost is located)
