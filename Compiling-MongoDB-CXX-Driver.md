@@ -10,7 +10,7 @@ Assuming you've installed Boost and OpenSSL, do the following:
 - Install [Python2x (32-bit)](https://www.python.org/download) and add Python to your PATH variable, e.g. C:\Python27;
 - Install [Scons](http://www.scons.org/download.php) and add Scons to your PATH variable, e.g. C:\Python27\Scripts
 - Install [OpenSSL](https://www.openssl.org/community/binaries.html) Make sure to install 64-bit developer version, e.g. [Win64 OpenSSL v1.0.2d](https://slproweb.com/products/Win32OpenSSL.html) 
-- Optionally, you can also install [Pywin32](http://sourceforge.net/projects/pywin32/files/pywin32/) to enable parallel compile (the -j2 flag below).
+- Optionally, you can also install [Pywin32](http://sourceforge.net/projects/pywin32/files/pywin32/) to enable parallel compile (the -j2 flag below). Make sure to get one labelled as 32-bit 2.7 version to match your Python installation.
 
 Then compile MongoDB running the following from within the mongo-cxx-driver folder (modify the Boost and OpenSSL paths to match your setup if necessary):
 
