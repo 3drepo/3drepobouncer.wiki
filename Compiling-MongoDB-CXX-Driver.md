@@ -43,6 +43,7 @@ Run `scons --help` to show all possible arguments. See official [MongoDB Wiki](h
 ## Windows Driver Kit
 If building with MSVC 2015 on Windows 10 and having a Windows Driver Kit installed, the compilation might complain that the `corecrt.h' include file in `crtdefs.h' cannot be found. It turns out Microsoft made some changes recently and introduced Universal CRT: http://blogs.msdn.com/b/vcblog/archive/2015/03/03/introducing-the-universal-crt.aspx
 See also: https://answers.unrealengine.com/questions/320877/universalcrt-includelibrary-directories-missing-on.html
+The simplest workaround is to uninstall the Win Driver Kit for the compilation of the MongoDB driver at least.
 
 ## Final Touches
 - Finally, include the WinSock library in your application: Linker > Input > Additional Dependencies. Add ws2_32.lib.
