@@ -40,6 +40,11 @@ Boost 1.60 Visual Studio 2015 (msvc-14):
 
 Run `scons --help` to show all possible arguments. See official [MongoDB Wiki](https://github.com/mongodb/mongo-cxx-driver/wiki/Download-and-Compile-the-Legacy-Driver#compile-the-driver) for details. Alternatively, you can include [SCons in your IDE](http://www.scons.org/wiki/IDEIntegration).
 
+## Windows Driver Kit
+If building with MSVC 2015 on Windows 10 and having a Windows Driver Kit installed, the compilation might complain that the `corecrt.h' include file in `crtdefs.h' cannot be found. It turns out Microsoft made some changes recently and introduced Universal CRT: http://blogs.msdn.com/b/vcblog/archive/2015/03/03/introducing-the-universal-crt.aspx
+See also: https://answers.unrealengine.com/questions/320877/universalcrt-includelibrary-directories-missing-on.html
+
+## Final Touches
 - Finally, include the WinSock library in your application: Linker > Input > Additional Dependencies. Add ws2_32.lib.
 
 If you want to build a Qt project, first you need to generate MongoDB error codes using Python:
