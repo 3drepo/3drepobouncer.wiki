@@ -52,3 +52,8 @@ If you want to build a Qt project, first you need to generate MongoDB error code
 
     cd src/mongo/base
     python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp
+
+## Linux/Unix
+Ensure the `--c++11 flag is used during compilation
+
+    scons -j2 --64 --mute --c++11 --ssl --sharedclient --prefix=$HOME/mongo-cxx install
