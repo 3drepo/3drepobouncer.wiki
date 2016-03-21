@@ -1,7 +1,7 @@
 You will need a 3D Repo fork of ASSIMP as we have done some modifications to enable optimisations necessary for web-based rendering of 3D models.
 
 1. Clone [3D Repo fork of Assimp](https://github.com/3drepo/assimp)
-2. Switch branch to `multipart`
+2. Switch branch to `ISSUE_4`
 3. Compile with CMake
 
 ## Windows
