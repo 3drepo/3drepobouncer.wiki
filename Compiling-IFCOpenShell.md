@@ -14,3 +14,5 @@ Once downloaded, run CMake on OCCT and point the following to the right location
 - 3RDPARTY_FREETYPE_DIR
 - 3RDPARTY_TLC_* should be populated automatically given you did a system-wide installation. 
 - INSTALL_DIR needs to point somewhere where the command line has write privileges
+
+Finally, build IFCOpenShell using CMake (there is CMake folder in the top-level directory).
