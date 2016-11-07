@@ -20,7 +20,7 @@ Once downloaded, run CMake on OCCT and point the following to the right location
 Finally, build IFCOpenShell using CMake (there is CMake folder in the top-level directory). You might need to set the following variables:
 - BOOST_LIBRARYDIR
 - OCC_INCLUDE_DIR
-- OCC_LIBRARY_DIR
+- OCC_LIBRARY_DIR (eg <installpath>\occt\win64\vc12\lib\)
 - CMAKE_INSTALL_PREFIX needs to point somewhere where the command line has write privileges
 
 Also, make sure to disable the following:
