@@ -12,13 +12,14 @@ There are pre-built Windows binaries for both FreeType and TCL. Make sure to use
 
 Once downloaded, run CMake on OCCT and point the following to the right location:
 - 3RDPARTY_FREETYPE_DIR
-- 3RDPARTY_TLC_* should be populated automatically given you did a system-wide installation. 
+- 3RDPARTY_TLC_* should be populated automatically given you did a system-wide installation
 - INSTALL_DIR needs to point somewhere where the command line has write privileges
 
 Finally, build IFCOpenShell using CMake (there is CMake folder in the top-level directory). You might need to set the following variables:
 - BOOST_LIBRARYDIR
 - OCC_INCLUDE_DIR
 - OCC_LIBRARY_DIR
+- CMAKE_INSTALL_PREFIX needs to point somewhere where the command line has write privileges
 
 Also, make sure to disable the following:
 - COLLADA_SUPPORT
