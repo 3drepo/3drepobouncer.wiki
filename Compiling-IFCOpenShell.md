@@ -1,4 +1,4 @@
-You will need a 3D Repo fork of IFCOpenShell as we have done yet again some modifications and fixed necessary to run with 3D Repo core engine. You will also need to install and compile dependencies in the following order:
+You will need a 3D Repo fork of IFCOpenShell as we have done yet again some modifications and fixes necessary to make it run with 3D Repo core engine. You will also need to install and compile dependencies in the following order:
 
 1. FreeType library (use version 2.5.5): https://www.freetype.org/download.html
 2. TCL library: http://www.activestate.com/activetcl/downloads
