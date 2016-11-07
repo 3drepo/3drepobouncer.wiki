@@ -10,3 +10,4 @@ There are pre-built Windows binaries for both FreeType and TCL. Make sure to use
 - FreeType v2.5.5: https://www.opencascade.com/content/3rd-party-components
 - TCL: http://www.activestate.com/activetcl/downloads/ 
 
+Once downloaded, run CMake on OCCT and point the 3RDPARTY_FREETYPE_DIR to the right location. 3RDPARTY_TLC_* should be populated automatically given you did a system-wide installation. If not, also point the DIR to the right location.
