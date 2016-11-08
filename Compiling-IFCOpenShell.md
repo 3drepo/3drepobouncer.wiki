@@ -16,6 +16,8 @@ Once downloaded, run CMake on OCCT and point the following to the right location
 - 3RDPARTY_TLC_* should be populated automatically given you did a system-wide installation
 - INSTALL_DIR needs to point somewhere where the command line has write privileges
 
+Upon installation, copy or simlink DLLs from the bin folder into the lib folder so that Qt can find the required libraries when running from IDE.
+
 ### IFCOpenShell
 Finally, build IFCOpenShell using CMake (there is CMake folder in the top-level directory). You might need to set the following variables:
 - BOOST_LIBRARYDIR
