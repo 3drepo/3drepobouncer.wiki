@@ -19,12 +19,15 @@ To be able to compile Assimp Tools, you also need to install [DirectX SDK](http:
 ## OSX/MacOS
 
 Set the path for BOOST (tested with Boost 1.58.0 on macOS Sierra):
+
 `export BOOST_ROOT=/usr/local/`
 
 Modify CMakeLists.txt by adding the line:
+
 `set(CMAKE_CXX_STANDARD 11)`
 
 Build ASSIMP:
+
 ```
 mkdir build && cd build
 cmake .. \
@@ -33,4 +36,5 @@ make
 ```
 
 Install ASSIMP:
+
 `sudo make install`
