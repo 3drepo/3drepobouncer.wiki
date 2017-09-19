@@ -26,6 +26,10 @@ Modify CMakeLists.txt by adding the line:
 
 `set(CMAKE_CXX_STANDARD 11)`
 
+Specify INCLUDE_DIRECTORIES in CMakeLists.txt:
+
+`INCLUDE_DIRECTORIES( /usr/local/include/ )`
+
 Build ASSIMP:
 
 ```
