@@ -34,16 +34,22 @@ Also, make sure to disable the following:
 
 Homebrew (https://brew.sh) is recommended on OSX/macOS.
 
-Install FreeType:
+Install FreeType:\
+
 `brew install freetype`
 
 Install TCL:
+
 `brew install tcl-tk`
 
 Do the following:
+
 `mkdir build && cd build`
+
 `cmake ..`
+
 `make`
 
 Install the project:
+
 `sudo make install`
