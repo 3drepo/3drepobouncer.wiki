@@ -29,3 +29,21 @@ Also, make sure to disable the following:
 - COLLADA_SUPPORT
 - BUILD_IFCPYTHON
 - UNICODE_SUPPORT (unless you need special characters in which case you also need ICU library, see also https://wiki.qt.io/Qt_5_ICU)
+
+## OSX/MacOS
+
+Homebrew (https://brew.sh) is recommended on OSX/macOS.
+
+Install FreeType:
+`brew install freetype`
+
+Install TCL:
+`brew install tcl-tk`
+
+Do the following:
+`mkdir build && cd build`
+`cmake ..`
+`make`
+
+Install the project:
+`sudo make install`
