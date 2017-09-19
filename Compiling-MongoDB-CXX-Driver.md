@@ -57,3 +57,23 @@ If you want to build a Qt project, first you need to generate MongoDB error code
 Ensure the `--c++11 flag is used during compilation
 
     scons -j2 --64 --mute --c++11 --ssl --sharedclient --prefix=$HOME/mongo-cxx install
+
+## OSX/MacOS
+Set INCLUDE and LIBRARY paths in SConstruct:
+
+```
+CPPPATH=[
+    '$VARIANT_DIR',
+    '$VARIANT_DIR/mongo',
+    '/usr/local/opt/openssl/include/',
+    '/usr/local/include/'
+],
+LIBPATH=[
+    '/usr/local/opt/openssl/lib/',
+    '/usr/local/lib'
+]
+```
+
+Compile with scons:
+
+`scons -j2 --64 --mute --c++11 --ssl --sharedclient --prefix=$HOME/mongo-cxx install`
