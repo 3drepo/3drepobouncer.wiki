@@ -1,8 +1,7 @@
 You will need a 3D Repo fork of ASSIMP as we have done some modifications to enable optimisations necessary for web-based rendering of 3D models.
 
 1. Clone [3D Repo fork of Assimp](https://github.com/3drepo/assimp)
-2. Switch branch to `ISSUE_4`
-3. Compile with CMake
+2. Compile with CMake
 
 ## Windows
 When building using CMake GUI, firstly make sure to select x64 compiler and secondly disable `ASSIMP_ENABLE_BOOST_WORKAROUND` variable and instead use +Add Entry button on the right-hand side to include
