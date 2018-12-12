@@ -5,9 +5,22 @@ You will need a 3D Repo fork of ASSIMP as we have done some modifications to ena
 
 ## Windows
 When building using CMake GUI, firstly make sure to select x64 compiler and secondly disable `ASSIMP_ENABLE_BOOST_WORKAROUND` variable and instead use +Add Entry button on the right-hand side to include
+
 - Name: `BOOST_ROOT`
 - Type: `PATH`
-- Value: `c:\local\boost_1_58_0\` (or wherever your boost is located)
+- Value: `c:\local\boost_1_58_0\` (or wherever your boost is located)  <br />
+#
+- Name: `DASSIMP_BUILD_TESTS`
+- Type: `BOOL`
+- Value: `false`
+#
+- Name: `DASSIMP_BUILD_ASSIMP_TOOLS`
+- Type: `BOOL`
+- Value: `false`  
+#
+- Name: `DASSIMP_DOUBLE_PRECISION`
+- Type: `BOOL`
+- Value: `true`  
 
 See also [http://assimp.sourceforge.net/lib_html/cmake_build.html](http://assimp.sourceforge.net/lib_html/cmake_build.html)
 
