@@ -1,81 +1,57 @@
-It is imperative you compile a 64-bit version of MongoDB CXX driver, see this [limitations explanation](http://blog.mongodb.org/post/137788967/32-bit-limitations)
+Sources and instructions to build the Mongo CXX Driver are available from Mongo here:
 
-Download [MongoDB CXX Legacy Driver](https://github.com/mongodb/mongo-cxx-driver/releases)
+https://www.mongodb.com/docs/languages/cpp/cpp-driver/current/get-started/download-and-install/
+
+The Mongo CXX depends on the Mongo C driver at runtime. Bouncer only needs to link with the Mongo CXX Driver. The build scripts from Mongo will download and build the Mongo C driver if a path to it is not provided.
+
+The build instructions from Mongo can be used directly, though some options to consider for Windows are described below.
+
+## Prebuilt Binaries
+
+* Binaries for windows are available here: https://asitesol.sharepoint.com/:u:/s/3DRepoTeamFolder/EQejn9RvoAZFv7GMgVdpdakB9eXqL_GSmwXYgJGQrbme5g?e=gbGsft
+* Binaries for Linux are available in the tests repository.
 
 ## Windows
 
-Warning: make sure to install libraries in their default locations.
+The instructions to build the driver on Windows from Mongo are here:
 
-This guide has been tested on [MongoDB CXX Legacy Driver 1.0.5](https://github.com/mongodb/mongo-cxx-driver/releases/tag/legacy-1.0.5) with [Boost 1.58.0 MSVC12-64](http://sourceforge.net/projects/boost/files/boost-binaries/1.58.0/) and [Win64 OpenSSL v1.0.2d](https://slproweb.com/products/Win32OpenSSL.html)
-Assuming you've installed Boost and OpenSSL, do the following:
+https://www.mongodb.com/developer/products/mongodb/getting-started-mongodb-cpp/
+https://www.mongodb.com/docs/languages/cpp/cpp-driver/current/installation/windows/#std-label-cpp-installation-windows
 
-- Install [Python2x (32-bit)](https://www.python.org/download) and add Python to your PATH variable, e.g. C:\Python27;
-- Install [Scons v2.5.0](https://sourceforge.net/projects/scons/files/scons/2.5.0/) and add Scons to your PATH variable, e.g. C:\Python27\Scripts
-  - Scons v2.5.0 may not work with later versions of Visual Studio
-  - Install a compatible/latest version of scons e.g. `pip install scons`
-- Install [OpenSSL](https://www.openssl.org/community/binaries.html) Make sure to install 64-bit developer version, e.g. [Win64 OpenSSL v1.0.2d](https://slproweb.com/products/Win32OpenSSL.html) 
-- Optionally, you can also install [Pywin32](http://sourceforge.net/projects/pywin32/files/pywin32/) to enable parallel compile (the -j2 flag below). Make sure to get one labelled as 32-bit 2.7 version to match your Python installation.
+The versions used are mongoc 1.19 and mongocxx 3.11.
 
-Then compile MongoDB running the following from within the mongo-cxx-driver folder (modify the Boost and OpenSSL paths to match your setup if necessary):
+When building on Windows, the following instructions summarise how to build with a specific version of Boost and specific generator. While Mongo CXX will download all its dependencies itself, it may be preferred to use some of bouncers existing dependencies to avoid duplicates of shared libraries.
 
-#### Release
+Download the mongoc driver and extract to where the bouncer libraries should live.
 
-Boost 1.58 Visual Studio 2013 (msvc-12):
+Create two directorues, _build & install, and enter _build.
 
-    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_58_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --release=RELEASE
+Configure the build like so:
 
-Boost 1.60 Visual Studio 2015 (msvc-14):
+cmake -G "Visual Studio 16 2019" -A x64 -S .. -B . -DCMAKE_INSTALL_PREFIX=D:\3drepo\bouncer\mongo-c-driver-1.29.0\install
 
-    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_60_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_60_0 --libpath=c:\local\boost_1_60_0\lib64-msvc-14.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --release=RELEASE
+Set the Configuration to RelWithDebugInfo and Build All and INSTALL
 
+Download the mongocxx driver and extract to where the bouncer libraries should live
 
-#### Debug
-Same as Release, but removed `--release=RELEASE` and added `--dbg=on --opt=on`
+Create two directorues, _build & install, and enter _build.
 
-Boost 1.58 Visual Studio 2013 (msvc-12):
+Configure the build like so:
 
-    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_58_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_58_0 --libpath=c:\local\boost_1_58_0\lib64-msvc-12.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --dbg=on --opt=on
+cmake -G "Visual Studio 16 2019" -A x64 -S .. -B . -DCMAKE_INSTALL_PREFIX=D:\3drepo\bouncer\mongo-cxx-driver-r3.11.0\install -DCMAKE_CXX_STANDARD=20 -DCMAKE_PREFIX_PATH=D:\3drepo\bouncer\mongo-c-driver-1.29.0\install -DBOOST_ROOT=D:\3drepo\bouncer\boost_1_86_0
 
-Boost 1.60 Visual Studio 2015 (msvc-14):
+Give the following commands:
 
-    scons -j2 --64=FORCE64 --mute=MUTE --ssl=SSL --sharedclient=SHAREDCLIENT --c++11=auto --dynamic-windows=DYNAMIC-WINDOWS --dynamic-boost=on --extrapath=c:\local\boost_1_60_0,c:\OpenSSL-Win64 --cpppath=C:\local\boost_1_60_0 --libpath=c:\local\boost_1_60_0\lib64-msvc-14.0 --disable-warnings-as-errors=DISABLE-WARNINGS-AS-ERRORS --dbg=on --opt=on
+cmake --build . --config RelWithDebInfo
+cmake --build . --target install --config RelWithDebInfo
 
-Run `scons --help` to show all possible arguments. See official [MongoDB Wiki](https://github.com/mongodb/mongo-cxx-driver/wiki/Download-and-Compile-the-Legacy-Driver#compile-the-driver) for details. Alternatively, you can include [SCons in your IDE](http://www.scons.org/wiki/IDEIntegration).
+Note the following about the above:
 
-## Windows Driver Kit
-If building with MSVC 2015 on Windows 10 and having a Windows Driver Kit installed, the compilation might complain that the `corecrt.h' include file in `crtdefs.h' cannot be found. It turns out Microsoft made some changes recently and introduced Universal CRT: http://blogs.msdn.com/b/vcblog/archive/2015/03/03/introducing-the-universal-crt.aspx
-See also: https://answers.unrealengine.com/questions/320877/universalcrt-includelibrary-directories-missing-on.html
-The simplest workaround is to uninstall the Win Driver Kit for the compilation of the MongoDB driver at least.
+The Boost version must be the same as used to build bouncer (or, two sets of Boost libraries will need to be accessible on the Path)
+The same version of Visual Studio used to build bouncer should be specified as the generator.
+When building and running bouncer:
 
-## Final Touches
-- Finally, include the WinSock library in your application: Linker > Input > Additional Dependencies. Add ws2_32.lib.
+The MONGO_CXX_DRIVER_ROOT CMake variable must point to the CXX driver install directory. CMake for bouncer does not need the C driver.
+When runnning bouncer, both the C and CXX shared libraries must be available on the Path.
 
-If you want to build a Qt project, first you need to generate MongoDB error codes using Python:
-
-    cd src/mongo/base
-    python generate_error_codes.py error_codes.err error_codes.h error_codes.cpp
-
-## Linux/Unix
-Ensure the `--c++11 flag is used during compilation
-
-    scons -j2 --64 --mute --c++11 --ssl --sharedclient --prefix=$HOME/mongo-cxx install
-
-## OSX/MacOS
-Set INCLUDE and LIBRARY paths in SConstruct:
-
-```
-CPPPATH=[
-    '$VARIANT_DIR',
-    '$VARIANT_DIR/mongo',
-    '/usr/local/opt/openssl/include/',
-    '/usr/local/include/'
-],
-LIBPATH=[
-    '/usr/local/opt/openssl/lib/',
-    '/usr/local/lib'
-]
-```
-
-Compile with scons:
-
-`scons -j2 --64 --mute --c++11 --ssl --sharedclient --prefix=$HOME/mongo-cxx install`
+Finally, 3drepoSynchroReader 4.0.2 still relies on Boost 1.59 vc140, so unless this has been rebuilt, those older Boost libraries must still be available.
