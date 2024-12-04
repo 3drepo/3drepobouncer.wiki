@@ -24,26 +24,26 @@ When building on Windows, the following instructions summarise how to build with
 
 Download the mongoc driver and extract to where the bouncer libraries should live.
 
-Create two directorues, _build & install, and enter _build.
+Create two directories, `_build` & `install`, and enter `_build`.
 
 Configure the build like so:
 
-cmake -G "Visual Studio 16 2019" -A x64 -S .. -B . -DCMAKE_INSTALL_PREFIX=D:\3drepo\bouncer\mongo-c-driver-1.29.0\install
+```cmake -G "Visual Studio 16 2019" -A x64 -S .. -B . -DCMAKE_INSTALL_PREFIX=D:\3drepo\bouncer\mongo-c-driver-1.29.0\install```
 
-Set the Configuration to RelWithDebugInfo and Build All and INSTALL
+Set the `Configuration` to `RelWithDebugInfo` and `Build All` and `INSTALL`
 
 Download the mongocxx driver and extract to where the bouncer libraries should live
 
-Create two directorues, _build & install, and enter _build.
+Create two directories, `_build` & `install`, and enter `_build`.
 
 Configure the build like so:
 
-cmake -G "Visual Studio 16 2019" -A x64 -S .. -B . -DCMAKE_INSTALL_PREFIX=D:\3drepo\bouncer\mongo-cxx-driver-r3.11.0\install -DCMAKE_CXX_STANDARD=20 -DCMAKE_PREFIX_PATH=D:\3drepo\bouncer\mongo-c-driver-1.29.0\install -DBOOST_ROOT=D:\3drepo\bouncer\boost_1_86_0
+```cmake -G "Visual Studio 16 2019" -A x64 -S .. -B . -DCMAKE_INSTALL_PREFIX=D:\3drepo\bouncer\mongo-cxx-driver-r3.11.0\install -DCMAKE_CXX_STANDARD=20 -DCMAKE_PREFIX_PATH=D:\3drepo\bouncer\mongo-c-driver-1.29.0\install -DBOOST_ROOT=D:\3drepo\bouncer\boost_1_86_0```
 
 Give the following commands:
 
-cmake --build . --config RelWithDebInfo
-cmake --build . --target install --config RelWithDebInfo
+```cmake --build . --config RelWithDebInfo```
+```cmake --build . --target install --config RelWithDebInfo```
 
 Note the following about the above:
 
@@ -51,7 +51,7 @@ The Boost version must be the same as used to build bouncer (or, two sets of Boo
 The same version of Visual Studio used to build bouncer should be specified as the generator.
 When building and running bouncer:
 
-The MONGO_CXX_DRIVER_ROOT CMake variable must point to the CXX driver install directory. CMake for bouncer does not need the C driver.
-When runnning bouncer, both the C and CXX shared libraries must be available on the Path.
+The `MONGO_CXX_DRIVER_ROOT` CMake variable must point to the CXX driver install directory. CMake for bouncer does not need the C driver.
+When running bouncer, both the C and CXX shared libraries must be available on the Path.
 
 Finally, 3drepoSynchroReader 4.0.2 still relies on Boost 1.59 vc140, so unless this has been rebuilt, those older Boost libraries must still be available.
