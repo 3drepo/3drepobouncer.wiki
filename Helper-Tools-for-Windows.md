@@ -4,4 +4,4 @@ A set of scripts are available [here](https://asitesol.sharepoint.com/:f:/s/3DRe
 
 Place these scripts inside a folder, alongside a checkout of 3drepobouncer. Start the appropriate script by double clicking to run jobs or open the appropriate IDE with all the correct variables in place for that branch.
 
-
+That folder also includes pre-built dependencies for specific versions of bouncer. Extract the set of dependencies to ../bouncer.
