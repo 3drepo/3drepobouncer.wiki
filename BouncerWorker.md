@@ -6,8 +6,7 @@ Bouncer worker can import models, process drawings, and create federations - how
 ## Getting Started
 ### Prerequisites
   - NodeJs v22
-  - 3drepobouncerClient compiled
-  - 3drepobouncerwrapper compiled
+  - 3drepobouncerClient - compiled & with dynamically linked dependencies on the PATH
 ### Installation
   - `yarn install`
 
