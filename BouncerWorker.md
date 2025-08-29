@@ -1,17 +1,13 @@
 ## About Bouncer Worker
-Bouncer worker is a NodeJS client that handles communications between 3drepo.io and 3drepobouncer. It connects to a queue via ampq protocol, parses the incoming messages and operate on them accordingly.
-It performs 3 notable actions:
-  1. Import sample model via mongoimport/export
-  2. Create federations
-  3. Import model from model file.
+Bouncer worker is a NodeJS client that handles communications between 3drepo.io and 3drepobouncer. It connects to a queue via ampq protocol, parses the incoming messages and operates on them accordingly.
+
+Bouncer worker can import models, process drawings, and create federations - however this last function is being decommissioned and will no longer be used after the next release.
 
 ## Getting Started
 ### Prerequisites
-  - [NodeJS v10](https://nodejs.org/dist/latest-v10.x/)
+  - NodeJs v22
   - 3drepobouncerClient compiled
   - 3drepobouncerwrapper compiled
-  - mongoexport utility
-  - Access to Toy Model export
 ### Installation
   - `yarn install`
 
@@ -47,43 +43,42 @@ Bouncer worker takes in a JSON file with the following parameters.
 
 ````js
 {
-  "umask": //umask to set at initialisation (default: none)
-  "timeoutMS": //number of ms to spend on a task before timing out (default: 3hours)
-  "logging" : {
-  	"logLevel": //Only show logging of this severity level or above (default: info)
-    "taskLogDir": //Path to where the individual task logs should go for each tasks. If not set will default to default: rabbitmq.sharedDir [recommended].
-    "workerLogPath": //Where bouncer worker will write it log. If it is not specified, it will not log to file.
-  },
-  "rabbitmq": {
-    "host" : //URL to rabbitmq server
-    "worker_queue": //name of the worker queue
-    "callback_queue": //name of the callback queue
-    "model_queue": //name of the model queue
-    "drawing_queue": //name of the drawing queue
-    "task_prefetch": //Number of tasks to process simultaneously on the worker queue (default: 4)
-    "model_prefetch": //Number of tasks to process simultaneously on the model queue (default: 1)
-    "drawing_prefetch": //Number of tasks to process simultaneously on the drawing queue (default: 1)
-    "sharedDir": //Path to the sharedSpace being referenced by the queue
-    "maxRetries": //Maximum number of attempts to reconnect to the queue before giving up (default: 3)
-    "waitBeforeShutdownMS": //In exitAfter mode, the number of ms to wait before shutting down the application (default: 60000)
-    "pollingIntervalMS" : //In exitAfter mode, the number of ms to wait inbetween polling the queue for tasks (default: 10000)
-    "maxWaitTimeMS" : //In exitAfter mode, the maximum wait time for a task before exiting the process (default: 300000 - aka 5mins)
-  },
-  "bouncer": {
-    "path": //path to 3drepobouncerClient
-    "envars": { } //additional envars to set whilst running 3drepobouncerClient
-  },
-  "db": {
-    "dbhost": //hostname of mongo database
-    "dbport": //port of mongo database
-    "username": //authentication username
-    "password": //authentication password
-  },
-  "fs": {
-    //fs configuration is entirely optional.
-    "path" : //path to fileshare
-    "level": //number of levels to split
-  },
-  "repoLicense": //license string for license check (only required on builds that are license enforced)
+	"timeoutMS":, //Number of ms to spend on a task before timing out (default: 3hours)
+	"logging": {
+		"taskLogDir": //Path to where the individual task logs should go for each tasks. If not set will default to default: rabbitmq.sharedDir 
+		"workerLogPath": //Where bouncer worker will write it log. If it is not specified, it will not log to file.
+	},
+	"rabbitmq":{
+		"host" : //URL to rabbitmq server
+		"worker_queue": //name of the worker queue
+		"callback_queue": //name of the callback queue
+		"model_queue": //name of the model queue
+		"drawing_queue": //name of the drawing queue
+		"task_prefetch": //Number of tasks to process simultaneously on the worker queue (default: 4)
+		"model_prefetch": //Number of tasks to process simultaneously on the model queue (default: 1)
+		"drawing_prefetch": //Number of tasks to process simultaneously on the drawing queue (default: 1)
+		"sharedDir": //Path to the sharedSpace being referenced by the queue
+	},
+	"bouncer":{
+		"path" : //path to 3drepobouncerClient
+		"envars":  { } //additional envars to set whilst running 3drepobouncerClient, e.g. REPO_RVT_TEXTURES
+	},
+	"db": {
+		"dbhost": //hostname of mongo database
+		"dbport": //port of mongo database
+		"username": //authentication username
+		"password": //authentication password
+	},
+	"fs": {
+		"path" : //path to fileshare
+		"level": //number of levels to split
+	},
+	"defaultStorage": "db",
+	"elastic": { } //Elastic credentials for tracking events; this whole section can be omitted when running locally
+	"processMonitoring" : {
+		"enabled" : false, // When true, monitors any spawned processes
+		"memoryIntervalMS" : 10 // How often to sample spawned processes
+	},
+	"repoLicense": //license string for license check (only required on builds that are license enforced)
 }
 ````
